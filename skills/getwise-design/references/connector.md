@@ -1,33 +1,47 @@
-# The GETWISE.ME connector
+# The GETWISE.ME connector (MCP)
 
-The connector is a remote MCP server at `https://getwise.me/api/mcp`. The person signs in with their GETWISE.ME account once, and the work then appears in their studio at https://getwise.me/workshop.
+The connector is for chats without a terminal, such as Claude and ChatGPT in the browser or app. It is a remote MCP server at `https://getwise.me/api/mcp`. The person signs in with their GETWISE.ME account once, and the work then appears in their studio at https://getwise.me/workshop.
 
-The connector is set up once:
+Setting it up:
 
-- **Claude:** Settings → Connectors → Add custom connector → URL `https://getwise.me/api/mcp`.
-- **Claude Code:** `claude mcp add --transport http getwise https://getwise.me/api/mcp`, or install the plugin from this repository.
-- **ChatGPT:** Settings → Apps → add the GETWISE.ME app, or a custom connector with the same URL.
+| Where | How |
+|---|---|
+| Claude | Settings → Connectors → Add custom connector → URL `https://getwise.me/api/mcp` |
+| Claude Code | `claude mcp add --transport http getwise https://getwise.me/api/mcp`, or install the plugin from this repository |
+| ChatGPT | Settings → Apps, with a connector at the same URL |
 
-## Tools
+## Making things: `generate` and `get_job`
 
-Tool names may appear with a prefix such as `getwise:` depending on the app. Slides are numbered from 1.
+`generate` has the studio's own AI make the work on the person's plan. It takes the same inputs as the CLI:
 
-| Tool | What it does | Key inputs | Gives back |
-|---|---|---|---|
-| `list_styles` | The person's saved styles and brand kit | – | styles with `id`, name, palette, fonts, radius, brief, brand voice, logo `<img>` |
-| `capture_site` | Takes the look of a website, to design in its style | `url` | title, palette, fonts, a description of the look, screenshots |
-| `create_project` | Starts a carousel or deck in the studio | `kind` (`carousel` \| `deck`), `title`, `format` (`portrait` \| `square`, carousels), `style_id`, `topic`, `tone` | `project_id`, `url`, frame `width` × `height` |
-| `add_slides` | Adds slides in order, at the end or at `position` | `project_id`, `slides: [{ html, notes? }]`, `position?` | the slides' numbers and titles, studio `url` |
-| `update_slide` | Saves a new version of one slide | `project_id`, `slide`, `html?`, `notes?`, `hidden?` | the slide's number, title, version count |
-| `remove_slide` | Takes a slide out of the set | `project_id`, `slide` | the remaining slides |
-| `get_project` | The project as it is now | `project_id`, `include_html?` | title, kind, size, caption, slides with titles, notes and (if asked) HTML |
-| `list_projects` | The person's recent carousels and decks | `kind?` | ids, titles, slide counts, links |
-| `update_project` | Renames it or sets the carousel's caption | `project_id`, `title?`, `caption?` | – |
-| `render_preview` | Draws slides to pictures for you to check | `project_id`, `from?`, `to?` (max 10 at a time) | one image per slide |
-| `find_photo` | Finds an openly licensed photo for a slide and adds it to the project | `project_id`, `query` (in English, 2–6 words) | `src` to use in `<img>`, `credit` to show on the slide |
+| Input | Values |
+|---|---|
+| `kind` | `carousel`, `deck`, `design`, `edit` |
+| `prompt` | what to make or change, with every detail the person gave |
+| `title` | optional |
+| `count` | carousels and decks |
+| `format` | carousels: `portrait`, `square` |
+| `device` | designs: `desktop`, `laptop`, `tablet`, `mobile`, `email`, `post`, `story`, `banner` |
+| `variants` | designs: 1–4 |
+| `style_id`, `tone`, `language`, `source` | optional |
+| `project_id` | edits; or designs, to add screens to an existing project |
+| `slide` | edits: 1-based number of the page to change |
 
-## Notes
+It answers at once with `job_id` and the studio `url`. Call `get_job` every 10–20 seconds until `status` is `done` or `failed`, then give the person the link.
 
-- Limits: drawing previews and finding photos count against the person's GETWISE.ME daily limits. Preview the slides you changed, not the whole set every time.
-- If a tool answers `auth-required`, ask the person to reconnect the connector. On `limit-reached`, say that today's limit is used up and point to https://getwise.me/plans. Do not retry in a loop.
-- The studio link opens the project for the person only, and they can share it from there.
+On `plan-required` or `limit-reached`, tell the person and give https://getwise.me/plans. Do not try to make the design another way.
+
+## Other tools
+
+| Tool | What it does |
+|---|---|
+| `list_projects` | Recent carousels, decks and designs with ids and links |
+| `get_project` | A project as it is now: pages with titles, notes, formats (and html if asked) |
+| `list_styles` | Saved styles, with ids for `style_id` |
+| `render_preview` | Pictures of up to 10 pages, to check them |
+| `update_project` | Rename a project, or set a carousel's caption |
+| `remove_slide` | Take a page out |
+| `capture_site` | The look of a website: colours, fonts, screenshots |
+| `create_project`, `add_slides`, `update_slide`, `find_photo` | For writing pages by hand into a project, when the person asks for exactly that; the html rules are in [html-rules.md](html-rules.md) |
+
+Tool names may carry a prefix such as `getwise:` depending on the app.

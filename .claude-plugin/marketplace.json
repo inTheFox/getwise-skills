@@ -5,18 +5,27 @@
     "url": "https://getwise.me"
   },
   "metadata": {
-    "description": "Carousels, presentations and designs made in chat and saved to the GETWISE.ME studio."
+    "description": "Websites, app screens, carousels and presentations designed by the GETWISE.ME studio AI from your chat, opened in the browser when ready."
   },
   "plugins": [
     {
       "name": "getwise-design",
       "source": "./",
-      "description": "Social media carousels, presentation decks and single designs as polished HTML slides, saved straight into the GETWISE.ME studio.",
-      "version": "1.0.0",
+      "description": "Websites, app screens, carousels and presentations designed by the GETWISE.ME studio AI from your chat, opened in the browser when ready.",
+      "version": "2.0.0",
       "homepage": "https://getwise.me",
       "repository": "https://github.com/inTheFox/getwise-skills",
       "license": "MIT",
-      "keywords": ["carousel", "presentation", "slides", "design", "instagram", "social media"],
+      "keywords": [
+        "design",
+        "website",
+        "app",
+        "ui",
+        "carousel",
+        "presentation",
+        "slides",
+        "mockup"
+      ],
       "category": "design"
     }
   ]
