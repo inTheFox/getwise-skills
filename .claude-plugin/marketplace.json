@@ -1,0 +1,23 @@
+{
+  "name": "getwise",
+  "owner": {
+    "name": "GETWISE.ME",
+    "url": "https://getwise.me"
+  },
+  "metadata": {
+    "description": "Carousels, presentations and designs made in chat and saved to the GETWISE.ME studio."
+  },
+  "plugins": [
+    {
+      "name": "getwise-design",
+      "source": "./",
+      "description": "Social media carousels, presentation decks and single designs as polished HTML slides, saved straight into the GETWISE.ME studio.",
+      "version": "1.0.0",
+      "homepage": "https://getwise.me",
+      "repository": "https://github.com/inTheFox/getwise-skills",
+      "license": "MIT",
+      "keywords": ["carousel", "presentation", "slides", "design", "instagram", "social media"],
+      "category": "design"
+    }
+  ]
+}

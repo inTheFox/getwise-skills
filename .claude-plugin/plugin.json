@@ -1,0 +1,19 @@
+{
+  "name": "getwise-design",
+  "version": "1.0.0",
+  "description": "Social media carousels, presentation decks and single designs as polished HTML slides, saved straight into the GETWISE.ME studio.",
+  "author": {
+    "name": "GETWISE.ME",
+    "url": "https://getwise.me"
+  },
+  "homepage": "https://getwise.me",
+  "repository": "https://github.com/inTheFox/getwise-skills",
+  "license": "MIT",
+  "keywords": ["carousel", "presentation", "slides", "design"],
+  "mcpServers": {
+    "getwise": {
+      "type": "http",
+      "url": "https://getwise.me/api/mcp"
+    }
+  }
+}
