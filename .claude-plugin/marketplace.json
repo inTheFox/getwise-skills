@@ -12,7 +12,7 @@
       "name": "getwise-design",
       "source": "./",
       "description": "Websites, app screens, carousels and presentations designed by the GETWISE.ME studio AI from your chat, opened in the browser when ready.",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "homepage": "https://getwise.me",
       "repository": "https://github.com/inTheFox/getwise-skills",
       "license": "MIT",

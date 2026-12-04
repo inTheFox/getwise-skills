@@ -4,7 +4,7 @@
 
 ## Sign-in
 
-- The first command that needs the account opens the browser at getwise.me. The person signs in with e-mail or Google and presses **Allow**. The CLI receives the answer on `127.0.0.1` and keeps the keys in `~/.getwise/credentials.json`.
+- The first command that needs the account opens the browser at getwise.me. The person signs in with e-mail, Google, Yandex, VK, Telegram or another way the site offers, and presses **Allow**. The CLI receives the answer on `127.0.0.1` and keeps the keys in `~/.getwise/credentials.json`.
 - Keys refresh by themselves. If they were revoked, the browser opens again.
 - `getwise login` signs in again on purpose, and `getwise logout` forgets this computer.
 - In a terminal without a browser, the CLI prints the address to open.
@@ -53,7 +53,7 @@ The CLI prints `Project: <link>` at once, `… <stage> done/total` while it work
 |---|---|
 | 0 | Done |
 | 2 | The job failed (pages that were ready are saved) |
-| 3 | `plan-required` or `limit-reached`: point the person to https://getwise.me/plans |
+| 3 | `plan-required` (no tokens and no plan) or `limit-reached` (not enough tokens for this job): point the person to https://getwise.me/plans to top up tokens; no subscription is needed |
 | 1 | Anything else (bad arguments, no connection) |
 
 `GETWISE_URL` points the CLI at another GETWISE.ME address (for testing). `GETWISE_NO_BROWSER=1` stops it from opening a browser.

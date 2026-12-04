@@ -1,6 +1,6 @@
 # The GETWISE.ME connector (MCP)
 
-The connector is for chats without a terminal, such as Claude and ChatGPT in the browser or app. It is a remote MCP server at `https://getwise.me/api/mcp`. The person signs in with their GETWISE.ME account once, and the work then appears in their studio at https://getwise.me/workshop.
+The connector is for chats without a terminal, such as Claude and ChatGPT in the browser or app. It is a remote MCP server at `https://getwise.me/api/mcp`. The person signs in with their GETWISE.ME account once, and the work then appears in their studio at https://getwise.me/studio.
 
 Setting it up:
 
@@ -12,7 +12,7 @@ Setting it up:
 
 ## Making things: `generate` and `get_job`
 
-`generate` has the studio's own AI make the work on the person's plan. It takes the same inputs as the CLI:
+`generate` has the studio's own AI make the work, paid with the person's GETWISE.ME tokens or plan. It takes the same inputs as the CLI:
 
 | Input | Values |
 |---|---|
@@ -29,7 +29,7 @@ Setting it up:
 
 It answers at once with `job_id` and the studio `url`. Call `get_job` every 10–20 seconds until `status` is `done` or `failed`, then give the person the link.
 
-On `plan-required` or `limit-reached`, tell the person and give https://getwise.me/plans. Do not try to make the design another way.
+On `plan-required` (no tokens and no plan) or `limit-reached` (not enough tokens for this job), tell the person to top up tokens at https://getwise.me/plans; no subscription is needed. Do not try to make the design another way.
 
 ## Other tools
 

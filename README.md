@@ -13,7 +13,7 @@
 ## Как это работает
 
 1. Вы просите ассистента сделать дизайн через GETWISE.
-2. При первом запуске открывается страница входа GETWISE.ME. Вы входите по почте или через Google и нажимаете **Разрешить**. Пароль ассистенту не передаётся.
+2. При первом запуске открывается страница входа GETWISE.ME. Вы входите по почте, через Google, Яндекс, VK, Telegram или другим способом и нажимаете **Разрешить**. Пароль ассистенту не передаётся.
 3. Ассистент составляет подробное задание, и ИИ-студия GETWISE.ME делает макеты: план, все слайды, заметки докладчика или текст поста, несколько вариантов экрана.
 4. Проект открывается в браузере сразу, страницы появляются по мере готовности. Когда всё готово, ассистент присылает ссылку.
 5. В студии можно поправить руками или попросить ИИ, нарисовать фото, показать презентацию, скачать PPTX, PDF или PNG.
@@ -91,7 +91,11 @@ https://getwise.me/api/mcp
 
 ## Стоимость
 
-Дизайн делает ИИ-студия GETWISE.ME по вашему тарифу, так же как в студии на сайте: работа расходует дневные лимиты и Премиум. Без тарифа ассистент сообщит об этом и даст ссылку на [getwise.me/plans](https://getwise.me/plans).
+Дизайн делает ИИ-студия GETWISE.ME, оплата токенами с баланса или по тарифу, так же как в студии в сервисе. Подписка не обязательна: достаточно купить токены. Если токенов не хватает, ассистент скажет об этом и даст ссылку на [getwise.me/plans](https://getwise.me/plans), где их можно пополнить.
+
+## Для разработчиков
+
+Нужен доступ к нейросетям GETWISE.ME из своего кода (чат, картинки, видео, музыка, озвучка)? Для этого есть публичный API с ключами: [getwise.me/developers](https://getwise.me/developers).
 
 ## Что внутри
 
@@ -116,7 +120,7 @@ skills/getwise-design/
 
 ### English
 
-**GETWISE.ME Design** is an Agent Skill for Claude, ChatGPT and coding agents. Ask for a website, an app screen, a carousel or a presentation "with GETWISE". The [GETWISE.ME](https://getwise.me) studio's AI designs it in variants on your GETWISE.ME plan, and the project opens in your browser, ready to edit, present or export as PPTX, PDF or PNG.
+**GETWISE.ME Design** is an Agent Skill for Claude, ChatGPT and coding agents. Ask for a website, an app screen, a carousel or a presentation "with GETWISE". The [GETWISE.ME](https://getwise.me) studio's AI designs it in variants, paid with your GETWISE.ME tokens or plan (no subscription needed), and the project opens in your browser, ready to edit, present or export as PPTX, PDF or PNG.
 
 **Install:**
 - **Claude Code:** `/plugin marketplace add inTheFox/getwise-skills`, then `/plugin install getwise-design@getwise`.

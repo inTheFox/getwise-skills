@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // getwise: the GETWISE.ME design studio from a terminal or a coding agent.
-// The studio's own AI makes carousels, presentations and designs of sites and apps on your GETWISE.ME plan;
+// The studio's own AI makes carousels, presentations and designs of sites and apps paid with your GETWISE.ME tokens or plan;
 // this tool signs you in through the browser, sends the request, follows it and opens the result.
 // Node.js 18+, no dependencies. Run `node getwise.mjs help`.
 
@@ -38,7 +38,8 @@ const HELP = `getwise: carousels, presentations and designs of sites and apps, m
   getwise styles                        your saved styles (ids for --style)
   getwise open <project_id>             open a project in the browser
 
-Everything is made on your GETWISE.ME plan, as in the studio on the site: ${SITE}/plans`
+Everything is paid with your GETWISE.ME tokens or plan, as in the studio on the site.
+No subscription is needed: top up tokens at ${SITE}/plans`
 
 // ---------- Small things.
 
@@ -318,7 +319,7 @@ async function main() {
       case 'open': {
         const target = positional[0]
         if (!target) fail('usage: getwise open <project_id>')
-        const url = target.startsWith('http') ? target : `${SITE}/workshop/${target}`
+        const url = target.startsWith('http') ? target : `${SITE}/studio/${target}`
         openBrowser(url)
         console.log(url)
         break
